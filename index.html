@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MED BAY ACHRAF</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #080d18;
+    color: white;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* WELCOME PAGE */
+.welcome {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at top, #19375b, transparent 60%),
+        linear-gradient(135deg, #080d18, #101a2c, #080d18);
+    background-size: 200% 200%;
+    animation: bgMove 10s ease infinite;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.welcome.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-content {
+    padding: 25px;
+    animation: appear 1s ease;
+}
+
+.logo {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 28px;
+    display: grid;
+    place-items: center;
+    border: 2px solid #66b5ff;
+    border-radius: 26px;
+    font-size: 29px;
+    font-weight: 800;
+    box-shadow: 0 0 35px #409dff55;
+    animation: glow 3s infinite;
+}
+
+.logo span,
+.welcome h1 span {
+    color: #66b5ff;
+}
+
+.welcome h1 {
+    font-size: clamp(25px, 5vw, 43px);
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+.welcome p {
+    color: #aabbd2;
+    margin: 18px 0 35px;
+}
+
+.start-btn {
+    width: 210px;
+    height: 60px;
+    border: 1px solid #91cbff;
+    border-radius: 15px;
+    background: #66b5ff;
+    color: #08101c;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.start-btn:hover {
+    background: white;
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px #66b5ff77;
+}
+
+.credit {
+    margin-top: 65px;
+    color: #6d829f;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* APP PAGE */
+.app {
+    min-height: 100vh;
+    padding: 35px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.app.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.app-header {
+    width: 100%;
+    max-width: 390px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-size: 17px;
+}
+
+.brand span {
+    color: #66b5ff;
+}
+
+.status {
+    color: #8d9db4;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.calculator {
+    width: 100%;
+    max-width: 390px;
+    padding: 22px;
+    border: 1px solid #293b55;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #172338, #0e1727);
+    box-shadow: 0 20px 70px #0008, 0 0 30px #398fff0d;
+    transition: box-shadow 0.3s, border-color 0.3s;
+}
+
+.calculator:hover {
+    border-color: #426b99;
+    box-shadow: 0 20px 70px #0008, 0 0 35px #398fff22;
+}
+
+.calc-title {
+    color: #9aabc2;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.display-box {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    padding: 12px 4px 22px;
+    overflow: hidden;
+}
+
+#history {
+    color: #8295b0;
+    font-size: 15px;
+    min-height: 24px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    text-align: right;
+    font-size: clamp(32px, 8vw, 46px);
+    font-weight: 300;
+    padding: 0;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+button.key {
+    min-width: 0;
+    height: 61px;
+    border: 1px solid #2c3d55;
+    border-radius: 16px;
+    background: #202e43;
+    color: #f3f7ff;
+    font-size: 21px;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+}
+
+button.key:hover {
+    background: #30445f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px #0003;
+}
+
+button.key:active {
+    transform: scale(0.94);
+}
+
+button.function {
+    background: #293a52;
+    color: #9ecfff;
+}
+
+button.clear {
+    background: #482b3b;
+    color: #ffb4c1;
+    border-color: #654052;
+}
+
+button.operator {
+    background: #163f64;
+    color: #8bc9ff;
+    border-color: #245782;
+    font-size: 24px;
+}
+
+button.equal {
+    background: linear-gradient(135deg, #62b5ff, #3587ee);
+    color: #071426;
+    border: none;
+    font-weight: 800;
+    box-shadow: 0 5px 18px #3587ee33;
+}
+
+button.equal:hover {
+    background: #a0d4ff;
+}
+
+button.zero {
+    grid-column: span 2;
+}
+
+.app-footer {
+    margin-top: 20px;
+    color: #687d99;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes glow {
+    0%, 100% { box-shadow: 0 0 20px #409dff33; }
+    50% { box-shadow: 0 0 40px #409dff88; }
+}
+
+@keyframes bgMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@media (max-width: 380px) {
+    .calculator { padding: 15px; }
+    button.key { height: 54px; border-radius: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+<section class="welcome" id="welcome">
+    <div class="welcome-content">
+        <div class="logo">M<span>B</span>A</div>
+        <h1>MED BAY <span>ACHRAF</span></h1>
+        <p>Your personal calculator experience.</p>
+        <button class="start-btn" onclick="startCalculator()">
+            START &nbsp; →
+        </button>
+        <div class="credit">DESIGNED BY ACHRAF</div>
+    </div>
+</section>
+
+<!-- CALCULATOR APP -->
+<main class="app" id="app">
+    <header class="app-header">
+        <div class="brand">MED BAY <span>ACHRAF</span></div>
+        <div class="status">● CALCULATOR PRO</div>
+    </header>
+
+    <section class="calculator">
+        <div class="calc-title">STANDARD CALCULATOR</div>
+
+        <div class="display-box">
+            <div id="history"></div>
+            <input id="display" value="0" readonly aria-label="Calculator display">
+        </div>
+
+        <div class="buttons">
+            <button class="key clear" onclick="clearDisplay()">AC</button>
+            <button class="key function" onclick="toggleSign()">+/−</button>
+            <button class="key function" onclick="percent()">%</button>
+            <button class="key operator" onclick="chooseOperator('/')">÷</button>
+
+            <button class="key" onclick="digit('7')">7</button>
+            <button class="key" onclick="digit('8')">8</button>
+            <button class="key" onclick="digit('9')">9</button>
+            <button class="key operator" onclick="chooseOperator('*')">×</button>
+
+            <button class="key" onclick="digit('4')">4</button>
+            <button class="key" onclick="digit('5')">5</button>
+            <button class="key" onclick="digit('6')">6</button>
+            <button class="key operator" onclick="chooseOperator('-')">−</button>
+
+            <button class="key" onclick="digit('1')">1</button>
+            <button class="key" onclick="digit('2')">2</button>
+            <button class="key" onclick="digit('3')">3</button>
+            <button class="key operator" onclick="chooseOperator('+')">+</button>
+
+            <button class="key zero" onclick="digit('0')">0</button>
+            <button class="key" onclick="decimal()">.</button>
+            <button class="key equal" onclick="calculate()">=</button>
+        </div>
+    </section>
+
+    <footer class="app-footer">CRAFTED WITH ♥ BY ACHRAF</footer>
+</main>
+
+<script>
+const display = document.getElementById('display');
+const historyDisplay = document.getElementById('history');
+
+let current = '0';
+let previous = null;
+let operator = null;
+let resetNext = false;
+
+function startCalculator() {
+    document.getElementById('welcome').classList.add('hide');
+    document.getElementById('app').classList.add('show');
+}
+
+function update() {
+    display.value = current;
+}
+
+function digit(number) {
+    if (resetNext || current === 'Error') {
+        current = number;
+        resetNext = false;
+    } else if (current === '0') {
+        current = number;
+    } else if (current.length < 15) {
+        current += number;
+    }
+    update();
+}
+
+function decimal() {
+    if (resetNext || current === 'Error') {
+        current = '0';
+        resetNext = false;
+    }
+
+    if (!current.includes('.')) {
+        current += '.';
+    }
+    update();
+}
+
+function clearDisplay() {
+    current = '0';
+    previous = null;
+    operator = null;
+    resetNext = false;
+    historyDisplay.textContent = '';
+    update();
+}
+
+function toggleSign() {
+    if (current === 'Error' || Number(current) === 0) return;
+    current = String(-Number(current));
+    update();
+}
+
+function percent() {
+    if (current === 'Error') return;
+    current = String(Number(current) / 100);
+    update();
+}
+
+function deleteLast() {
+    if (resetNext || current === 'Error') {
+        current = '0';
+        resetNext = false;
+    } else {
+        current = current.length > 1 ? current.slice(0, -1) : '0';
+        if (current === '-') current = '0';
+    }
+    update();
+}
+
+function chooseOperator(op) {
+    if (current === 'Error') return;
+
+    if (operator !== null && !resetNext) {
+        calculate();
+    }
+
+    previous = Number(current);
+    operator = op;
+    resetNext = true;
+
+    const symbols = {'+': '+', '-': '−', '*': '×', '/': '÷'};
+    historyDisplay.textContent = previous + ' ' + symbols[op];
+}
+
+function calculate() {
+    if (operator === null || previous === null || current === 'Error') {
+        return;
+    }
+
+    const a = previous;
+    const b = Number(current);
+    const symbols = {'+': '+', '-': '−', '*': '×', '/': '÷'};
+    const oldExpression = a + ' ' + symbols[operator] + ' ' + b;
+    let result;
+
+    if (operator === '+') result = a + b;
+    else if (operator === '-') result = a - b;
+    else if (operator === '*') result = a * b;
+    else if (operator === '/') {
+        if (b === 0) {
+            current = 'Error';
+            previous = null;
+            operator = null;
+            resetNext = true;
+            historyDisplay.textContent = 'Cannot divide by zero';
+            update();
+            return;
+        }
+        result = a / b;
+    }
+
+    current = Number.isFinite(result)
+        ? String(Number(result.toPrecision(12)))
+        : 'Error';
+
+    historyDisplay.textContent = oldExpression + ' =';
+    previous = null;
+    operator = null;
+    resetNext = true;
+    update();
+}
+
+document.addEventListener('keydown', function(event) {
+    if (/^[0-9]$/.test(event.key)) digit(event.key);
+    else if (event.key === '.') decimal();
+    else if (event.key === '+') chooseOperator('+');
+    else if (event.key === '-') chooseOperator('-');
+    else if (event.key === '*') chooseOperator('*');
+    else if (event.key === '/') {
+        event.preventDefault();
+        chooseOperator('/');
+    }
+    else if (event.key === 'Enter' || event.key === '=') calculate();
+    else if (event.key === 'Backspace') deleteLast();
+    else if (event.key === 'Escape') clearDisplay();
+});
+</script>
+
+</body>
+</html>
